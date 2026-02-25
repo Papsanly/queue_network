@@ -19,7 +19,11 @@ impl ProbabilityRouter {
 }
 
 impl Router for ProbabilityRouter {
-    fn next(&self, _blocks: &HashMap<BlockId, Box<dyn Block>>) -> Option<BlockId> {
+    fn next(
+        &self,
+        _blocks: &HashMap<BlockId, Box<dyn Block>>,
+        _event_id: usize,
+    ) -> Option<BlockId> {
         let random = rng().random::<f32>();
 
         let mut sum = 0.0;

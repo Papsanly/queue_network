@@ -15,7 +15,11 @@ impl DirectRouter {
 }
 
 impl Router for DirectRouter {
-    fn next(&self, _blocks: &HashMap<BlockId, Box<dyn Block>>) -> Option<BlockId> {
+    fn next(
+        &self,
+        _blocks: &HashMap<BlockId, Box<dyn Block>>,
+        _event_id: usize,
+    ) -> Option<BlockId> {
         Some(self.next)
     }
 }

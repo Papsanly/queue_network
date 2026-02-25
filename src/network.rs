@@ -26,7 +26,7 @@ pub struct QueueNetwork {
     pub blocks: HashMap<BlockId, Box<dyn Block>>,
     pub event_count: usize,
     event_counts: Vec<(Duration, usize)>,
-    event_durations: HashMap<usize, (Option<Duration>, Option<Duration>)>,
+    pub event_durations: HashMap<usize, (Option<Duration>, Option<Duration>)>,
 }
 
 impl Stats for QueueNetwork {
@@ -112,7 +112,7 @@ impl QueueNetwork {
                 .blocks
                 .get(block_id)
                 .expect(expect_message)
-                .next(&self.blocks);
+                .next(&self.blocks, id);
             let block = self.blocks.get_mut(block_id).expect(expect_message);
             match event_type {
                 EventType::In => {

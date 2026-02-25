@@ -1,7 +1,9 @@
+mod priority;
 mod regular;
 mod shared;
 
 use crate::stats::{Stats, StepStats};
+pub use priority::PriorityQueue;
 pub use regular::RegularQueue;
 pub use shared::SharedQueuePool;
 use std::time::Duration;

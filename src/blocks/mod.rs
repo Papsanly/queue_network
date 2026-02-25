@@ -21,7 +21,7 @@ pub type BlockId = &'static str;
 pub trait Block: Stats + StepStats {
     fn id(&self) -> BlockId;
     fn kind(&self) -> &'static str;
-    fn next(&self, blocks: &HashMap<BlockId, Box<dyn Block>>) -> Option<BlockId>;
+    fn next(&self, blocks: &HashMap<BlockId, Box<dyn Block>>, event_id: usize) -> Option<BlockId>;
     fn queue(&self) -> Option<&dyn Queue> {
         None
     }

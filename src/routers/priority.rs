@@ -17,7 +17,7 @@ impl PriorityRouter {
 }
 
 impl Router for PriorityRouter {
-    fn next(&self, blocks: &HashMap<BlockId, Box<dyn Block>>) -> Option<BlockId> {
+    fn next(&self, blocks: &HashMap<BlockId, Box<dyn Block>>, _event_id: usize) -> Option<BlockId> {
         self.routes
             .iter()
             .min_by_key(|&block_id| {
