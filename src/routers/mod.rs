@@ -1,6 +1,7 @@
 mod direct;
 mod probability;
 mod shortest_queue;
+mod priority;
 
 use crate::blocks::{Block, BlockId};
 pub use direct::DirectRouter;
